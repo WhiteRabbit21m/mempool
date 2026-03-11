@@ -203,11 +203,20 @@ class WebsocketHandler {
               }
               const tx = memPool.getMempool()[trackTxid];
               if (tx && tx.position) {
-                const position: { block: number, vsize: number, accelerated?: boolean } = {
+                const position: { block: number, vsize: number, accelerated?: boolean, acceleratedBy?: number[], acceleratedAt?: number, feeDelta?: number } = {
                   ...tx.position
                 };
                 if (tx.acceleration) {
                   position.accelerated = tx.acceleration;
+                }
+                if (tx.acceleratedBy) {
+                  position.acceleratedBy = tx.acceleratedBy;
+                }
+                if (tx.acceleratedAt) {
+                  position.acceleratedAt = tx.acceleratedAt;
+                }
+                if (tx.feeDelta) {
+                  position.feeDelta = tx.feeDelta;
                 }
                 response['txPosition'] = JSON.stringify({
                   txid: trackTxid,

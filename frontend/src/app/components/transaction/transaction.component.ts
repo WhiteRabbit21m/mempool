@@ -731,6 +731,10 @@ export class TransactionComponent implements OnInit, AfterViewInit, OnDestroy {
               this.setCpfpInfo({
                 ancestors: tx.ancestors,
                 bestDescendant: tx.bestDescendant,
+                acceleration: tx.acceleration,
+                acceleratedBy: tx.acceleratedBy,
+                acceleratedAt: tx.acceleratedAt,
+                feeDelta: tx.feeDelta,
               });
               const hasRelatives = !!(tx.ancestors?.length || tx.bestDescendant || tx.descendants);
               this.hasEffectiveFeeRate = hasRelatives || (tx.effectiveFeePerVsize && tx.effectiveFeePerVsize !== (this.tx.fee / (this.tx.weight / 4)) && tx.effectiveFeePerVsize !== (tx.fee / Math.ceil(tx.weight / 4)));
